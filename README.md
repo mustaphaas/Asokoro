@@ -26,3 +26,5 @@ Administrator and manager can maintain buildings, suppliers and materials, appro
 
 ## Production caution
 This is an initial operational application, not a security-certified ERP. Test role policies, backups, ledger reconciliation, production account recovery and disaster recovery before use with critical records. Cloudflare D1 is SQLite-based, **not PostgreSQL**.
+
+
