@@ -15,7 +15,8 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "types": [
-      "vite/client"
+      "vite/client",
+      "@cloudflare/workers-types"
     ]
   },
   "include": [
