@@ -6,9 +6,9 @@ type Row=Record<string,any>;
 const pages=[['Dashboard',LayoutDashboard],['Inventory',Package],['Goods Received',Truck],['Material Requisitions',ClipboardList],['Material Issues',ClipboardCheck],['Buildings',Building2],['Suppliers',Boxes],['Reports',BarChart3],['User Management',Users],['Settings',Settings]] as const;
 const routes:Record<string,string>={'Inventory':'materials','Goods Received':'receipts','Material Requisitions':'requisitions','Material Issues':'movements','Buildings':'buildings','Suppliers':'suppliers','User Management':'users'};
 const fmt=new Intl.NumberFormat('en-NG',{maximumFractionDigits:2}),naira=(v:number)=>'₦'+fmt.format(Number(v)||0);
-async function api(path:string,opts?:RequestInit){
+async function api(path:string,opts?:RequestInit):Promise<Row>{
  const r=await fetch('/api/'+path,{credentials:'same-origin',...opts,headers:{...(opts?.body?{'Content-Type':'application/json'}:{})}});
- const data=await r.json();if(!r.ok)throw new Error(data.error||'Request failed');return data;
+ const data:Row=await r.json() as Row;if(!r.ok)throw new Error(data.error||'Request failed');return data;
 }
 function App(){
  const[user,setUser]=useState<Row|null>(null),[loading,setLoading]=useState(true),[setup,setSetup]=useState(false);
