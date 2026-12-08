@@ -1,1 +1,0 @@
-{"$schema":"./node_modules/wrangler/config-schema.json","name":"asokoro-estate-store","main":"./worker/index.ts","compatibility_date":"2026-12-08","assets":{"not_found_handling":"single-page-application"},"d1_databases":[{"binding":"DB","database_name":"asokoro-store-db","database_id":"REPLACE_WITH_D1_DATABASE_ID","migrations_dir":"migrations"}],"observability":{"enabled":true}}
