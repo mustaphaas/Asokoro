@@ -27,4 +27,6 @@ Administrator and manager can maintain buildings, suppliers and materials, appro
 ## Production caution
 This is an initial operational application, not a security-certified ERP. Test role policies, backups, ledger reconciliation, production account recovery and disaster recovery before use with critical records. Cloudflare D1 is SQLite-based, **not PostgreSQL**. //
 
+## Cloudflare build troubleshooting
 
+If the first Cloudflare build reports `seed_repo override`, do not retry that initialization build. Verify that Cloudflare Workers Builds is connected to `mustaphaas/Asokoro` on `main`; this commit should trigger a fresh build through the Git integration.
