@@ -1,3 +1,4 @@
+/// <reference types="@cloudflare/workers-types" />
 interface Env { DB: D1Database; BOOTSTRAP_TOKEN?: string }
 type User = {id:string;name:string;email:string;role:string};
 type Ctx = {user:User; token:string};
