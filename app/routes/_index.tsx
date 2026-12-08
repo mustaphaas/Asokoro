@@ -1,17 +1,4 @@
-import { APP_TITLE } from "@/lib/app-config";
+import StoreApp from "@/components/StoreApp";
 
-export function meta() {
-  return [
-    { title: APP_TITLE },
-    { name: "description", content: `${APP_TITLE} app canvas` },
-  ];
-}
-
-export default function HomeRoute() {
-  return (
-    <div className="flex h-full min-h-0 flex-1 items-center justify-center bg-background">
-      {/* TODO: FUSION_GENERATION_APP_PLACEHOLDER replace everything here with the actual app! */}
-      <p className="text-sm text-muted-foreground">Your app here</p>
-    </div>
-  );
-}
+export function meta() { return [{ title: "Asokoro Estate Store Management System" }]; }
+export default function HomeRoute() { return <StoreApp />; }

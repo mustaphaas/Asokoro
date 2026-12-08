@@ -1,5 +1,5 @@
-const rawAppName = "app";
-const rawAppTitle = "App";
+const rawAppName = "asokoro-estate-store";
+const rawAppTitle = "Asokoro Estate Store Management System";
 
 const APP_NAME_PLACEHOLDER = "{" + "{APP_NAME}}";
 const APP_TITLE_PLACEHOLDER = "{" + "{APP_TITLE}}";

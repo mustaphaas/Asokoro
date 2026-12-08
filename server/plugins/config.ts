@@ -11,5 +11,6 @@ export default defineAppConfig({
   },
   app: {
     homePath: "/",
+    name: "Asokoro Estate Store Management System",
   },
 });
