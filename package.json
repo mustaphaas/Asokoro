@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build && npm run deploy:worker",
     "db:local": "wrangler d1 migrations apply DB --local",
-    "db:remote": "wrangler d1 migrations apply DB --remote"
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy:worker": "wrangler deploy --config dist/asokoro-estate-store/wrangler.json"
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.20.0",
