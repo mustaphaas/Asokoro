@@ -22,7 +22,8 @@
     "@types/react-dom": "^19.2.0",
     "typescript": "~5.9.3",
     "vite": "^7.2.0",
-    "wrangler": "^4.68.0"
+    "wrangler": "^4.68.0",
+    "@cloudflare/workers-types": "^4.20251118.0"
   },
   "engines": {
     "node": ">=22"
