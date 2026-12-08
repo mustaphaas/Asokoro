@@ -25,6 +25,6 @@ For future automatic deployment, connect the GitHub repository to Cloudflare Wor
 Administrator and manager can maintain buildings, suppliers and materials, approve requests, and receive stock. Storekeepers can receive stock and issue approved requests. Viewers can see records. Administrators create users. Receipts credit stock; approved requisitions may be issued once; SQL stock triggers prevent negative balances. Each transaction retains operator, timestamp and building where applicable. Reports export CSV (compatible with Excel).
 
 ## Production caution
-This is an initial operational application, not a security-certified ERP. Test role policies, backups, ledger reconciliation, production account recovery and disaster recovery before use with critical records. Cloudflare D1 is SQLite-based, **not PostgreSQL**.
+This is an initial operational application, not a security-certified ERP. Test role policies, backups, ledger reconciliation, production account recovery and disaster recovery before use with critical records. Cloudflare D1 is SQLite-based, **not PostgreSQL**. //
 
 
