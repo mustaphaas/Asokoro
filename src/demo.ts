@@ -29,6 +29,7 @@ function valid(condition:unknown,msg:string):asserts condition{if(!condition)thr
 const nameOf=(rows:DemoRow[],id:unknown)=>rows.find(r=>r.id===id)?.name||'—';
 const unique=(data:Data,table:string,field:string,value:unknown)=>!data[table].some(r=>String(r[field]).toLowerCase()===String(value).toLowerCase());
 function enriched(data:Data,table:string):DemoRow[]{
+ if(table==='issues-ledger')return enriched(data,'movements').filter(m=>m.movement_type==='issued');
  if(table==='requisitions')return data.requisitions.map(r=>({...r,building:nameOf(data.buildings,r.building_id),requester:r.requester||nameOf(data.users,r.requested_by),line_count:data.requisition_lines.filter(l=>l.requisition_id===r.id).length})).reverse();
  if(table==='receipts')return data.receipts.map(r=>({...r,material:nameOf(data.materials,r.material_id),supplier:nameOf(data.suppliers,r.supplier_id),building:nameOf(data.buildings,r.building_id)})).reverse();
  if(table==='movements')return data.movements.map(r=>({...r,material:nameOf(data.materials,r.material_id),building:nameOf(data.buildings,r.building_id)})).reverse();
