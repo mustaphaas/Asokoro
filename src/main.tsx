@@ -39,6 +39,25 @@ function App(){
  useEffect(()=>{void refresh()},[page,user,isDemo]);
  useEffect(()=>{try{localStorage.setItem('asokoro.sidebar.collapsed',String(collapsed))}catch{}},[collapsed]);
  useEffect(()=>{const handle=(e:KeyboardEvent)=>{if(e.key==='Escape'){setMobile(false);setModal(false)}if((e.ctrlKey||e.metaKey)&&e.key==='\\'){e.preventDefault();setCollapsed(x=>!x)}};window.addEventListener('keydown',handle);return()=>window.removeEventListener('keydown',handle)},[]);
+ // Keep keyboard navigation inside the active dialog and restore focus on close.
+ useEffect(()=>{
+  if(!modal&&!details)return;
+  const previous=document.activeElement instanceof HTMLElement?document.activeElement:null;
+  const dialog=document.querySelector<HTMLElement>('[role="dialog"]');
+  const focusables=()=>Array.from(dialog?.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex]:not([tabindex="-1"])')||[]).filter(x=>x.getClientRects().length>0);
+  focusables()[0]?.focus();
+  const onKeyDown=(event:KeyboardEvent)=>{
+   if(event.key==='Escape'){event.preventDefault();setModal(false);setDetails(null);return}
+   if(event.key!=='Tab')return;
+   const items=focusables();if(!items.length){event.preventDefault();return}
+   const first=items[0],last=items[items.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}
+  };
+  document.addEventListener('keydown',onKeyDown);
+  return()=>{document.removeEventListener('keydown',onKeyDown);previous?.focus()};
+ },[modal,details]);
+
  const canManage=['admin','manager'].includes(user?.role||'');const canStore=['admin','manager','storekeeper'].includes(user?.role||'');
  function navigate(p:string){setPage(p);setMobile(false);setQuery('');setSortKey('');setSortDesc(false);setCurrentPage(1);setStatusFilter('all');setError('');setMessage('')}
  function open(){setForm({});setLines([{material_id:'',quantity:1}]);setError('');setModal(true)}
