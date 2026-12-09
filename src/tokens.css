@@ -1,0 +1,39 @@
+/* Asokoro Design System / v3.0
+   CAM InfraCo-inspired visual rhythm; White Diamond Priority Development Ltd identity.
+   Light theme only. All colors are CSS variables to simplify future theming. */
+:root{
+  color-scheme:light;
+  --brand-950:#0b1930;--brand-900:#10243f;--brand-800:#193556;
+  --brand-700:#1d4d86;--brand-600:#225dae;--brand-500:#3379d0;
+  --brand-100:#e8f1fc;--brand-50:#f3f7fd;
+  --accent-600:#a87416;--accent-500:#d49e38;--accent-100:#fcf3de;
+  --neutral-950:#101c2e;--neutral-800:#273a51;--neutral-700:#42546b;
+  --neutral-600:#596c84;--neutral-500:#78889b;--neutral-400:#9ca9b8;
+  --neutral-300:#cbd5df;--neutral-200:#dfe6ed;--neutral-100:#edf2f6;
+  --neutral-50:#f7f9fc;
+  --surface:#fff;--surface-muted:#f6f8fb;--page-background:#eef2f6;
+  --text-primary:var(--neutral-950);--text-secondary:var(--neutral-700);
+  --text-muted:var(--neutral-600);--border-default:var(--neutral-200);
+  --success-700:#116943;--success-100:#e4f5eb;
+  --warning-700:#895c0b;--warning-100:#fff3d6;
+  --danger-700:#ac2d36;--danger-100:#fdebed;
+  --info-700:#205d9e;--info-100:#e5f1fe;
+  --font-ui:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --text-xs:0.75rem;--text-sm:0.875rem;--text-md:1rem;--text-lg:1.125rem;
+  --text-xl:1.375rem;--text-2xl:1.75rem;--text-3xl:2.125rem;
+  --line-tight:1.25;--line-body:1.55;--line-relaxed:1.7;
+  --weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;
+  --space-5:20px;--space-6:24px;--space-7:28px;--space-8:32px;
+  --space-10:40px;--space-12:48px;--space-14:56px;
+  --radius-xs:5px;--radius-sm:8px;--radius-md:12px;
+  --radius-lg:16px;--radius-xl:20px;--radius-pill:999px;
+  --shadow-xs:0 1px 2px rgba(17,39,67,.055);
+  --shadow-sm:0 2px 10px rgba(17,39,67,.06);
+  --shadow-md:0 12px 32px rgba(17,39,67,.09);
+  --shadow-lg:0 24px 64px rgba(17,39,67,.19);
+  --focus-ring:0 0 0 3px rgba(51,121,208,.24);
+  --duration-fast:150ms;--duration-base:200ms;--duration-slow:250ms;
+  --ease-ui:cubic-bezier(.2,.75,.25,1);
+  --content-max:1500px;--sidebar-expanded:268px;--sidebar-collapsed:78px;
+}
