@@ -51,13 +51,16 @@ export default {
    if(method!=="GET"&&!sameOrigin(request))return fail("Invalid request origin",403);
    if(path==="health"&&method==="GET")return json({ok:true,service:"asokoro-store"});
    if(path==="setup/status"&&method==="GET"){
-    const r=await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first<{n:number}>();return json({needsSetup:!r?.n});
+    try{const r=await env.DB.prepare("SELECT COUNT(*) AS n FROM users").first<{n:number}>();return json({needsSetup:!r?.n});}catch{ return fail("Database tables are not initialized. Apply the D1 migration before creating an administrator.",503); }
    }
    if(path==="setup"&&method==="POST"){
     const b=await body(request);const token=str(b.token,256);
     if(!env.BOOTSTRAP_TOKEN||token!==env.BOOTSTRAP_TOKEN||!goodPassword(b.password)||!str(b.name)||!str(b.email).includes("@"))return fail("Invalid setup details",403);
     const id=uid(),salt=random(),ph=await hashPassword(b.password,salt);
-    try{await run(env.DB,"INSERT INTO users(id,name,email,role,password_hash,salt) SELECT ?,?,?,'admin',?,? WHERE NOT EXISTS (SELECT 1 FROM users)",id,str(b.name),str(b.email).toLowerCase(),ph,salt);}catch{return fail("Initialization failed",409);}
+    try{
+     const result=await run(env.DB,"INSERT INTO users(id,name,email,role,password_hash,salt) SELECT ?,?,?,'admin',?,? WHERE NOT EXISTS (SELECT 1 FROM users)",id,str(b.name),str(b.email).toLowerCase(),ph,salt);
+     if(!result.meta.changes)return fail("Administrator account has already been initialized",409);
+    }catch{return fail("Initialization failed. Check whether your D1 migrations have been applied.",409);}
     return json({ok:true});
    }
    if(path==="login"&&method==="POST"){
