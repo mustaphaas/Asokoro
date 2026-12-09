@@ -145,3 +145,14 @@ table tbody tr:hover{background:#f5f8fd}
 @media(max-width:1050px){.guide-columns,.settings-grid{grid-template-columns:1fr}.module-stat-grid>div{padding:18px}.hero-panel h2{font-size:28px}}
 @media(max-width:850px){.sidebar-collapsed .sidebar{width:268px}.sidebar-collapsed .brand-copy,.sidebar-collapsed .tenant,.sidebar-collapsed .nav-label,.sidebar-collapsed .sidebar-identity,.sidebar-collapsed .nav-item span,.sidebar-collapsed .rail-top>span{display:initial}.sidebar-collapsed .nav-item{justify-content:flex-start;padding:13px 14px;gap:13px}.sidebar-collapsed .sidebar .brand{justify-content:flex-start;padding:27px 19px 18px}.sidebar-collapsed .sidebar-foot{justify-content:flex-start}.sidebar-collapsed .rail-top{justify-content:space-between}.mobile-scrim{display:block;position:fixed;inset:0;border:0;background:#07182ab3;z-index:9}.desktop-toggle{display:none}.rail-top .collapse-btn{display:none}.guide-stage{min-width:110px}.guide-stage:not(:last-child) .guide-stage-icon:after{width:74px}.module-overview-top{padding:17px 18px}.module-stat-grid>div{padding:16px}.topbar{padding:0 19px}}
 @media(max-width:560px){.module-stat-grid{grid-template-columns:1fr}.module-stat-grid>div{border-right:0;border-bottom:1px solid #e7ecf2}.module-stat-grid>div:last-child{border-bottom:0}.module-overview-top{align-items:flex-start;flex-direction:column}.guide-current{flex-direction:column}.guide-controls{align-self:flex-end}.guide-head{align-items:flex-start;flex-direction:column}.guide-equation{gap:5px}.guide-equation>div{padding:9px 6px}.guide-equation strong{font-size:18px}.guide-hero{padding:23px}.guide-hero h2{font-size:25px}.guide-faq{padding:18px}.topbar-left{gap:10px}.breadcrumbs{font-size:12px}.topuser{padding:7px;font-size:9px}}
+
+/* Detailed requisition review */
+.details-dialog{max-width:620px}
+.details-items{border:1px solid #e3e9f2;border-radius:10px;overflow:hidden;margin:17px 0 23px}
+.details-item{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #edf1f5;padding:15px 17px}
+.details-item:last-child{border:0}
+.details-item strong{color:#153559;font-size:13px;display:block}
+.details-item small{display:block;font-size:11px;color:#7e8da2;margin-top:5px}
+.details-item>span{font-size:13px;color:#2059a4;font-weight:750}
+.actions .details-btn{background:#eef3fc;color:#1c57a3;border:1px solid #d7e4f5}
+.actions .details-btn:hover{background:#e4edfb}
