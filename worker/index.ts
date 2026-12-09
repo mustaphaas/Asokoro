@@ -98,6 +98,7 @@ export default {
      requisitions:"SELECT r.*,b.name building,u.name requester,(SELECT COUNT(*) FROM requisition_lines l WHERE l.requisition_id=r.id) line_count FROM requisitions r JOIN buildings b ON r.building_id=b.id JOIN users u ON r.requested_by=u.id ORDER BY r.created_at DESC LIMIT 500",
      receipts:"SELECT r.*,m.name material,s.name supplier,b.name building,u.name created_by_name FROM receipts r JOIN materials m ON r.material_id=m.id LEFT JOIN suppliers s ON r.supplier_id=s.id LEFT JOIN buildings b ON r.building_id=b.id JOIN users u ON r.created_by=u.id ORDER BY r.created_at DESC LIMIT 500",
      movements:"SELECT v.*,m.name material,b.name building,u.name performed_by_name FROM stock_movements v JOIN materials m ON v.material_id=m.id LEFT JOIN buildings b ON v.building_id=b.id JOIN users u ON v.performed_by=u.id ORDER BY v.created_at DESC LIMIT 1000",
+     "issues-ledger":"SELECT v.*,m.name material,b.name building,u.name performed_by_name FROM stock_movements v JOIN materials m ON v.material_id=m.id LEFT JOIN buildings b ON v.building_id=b.id LEFT JOIN users u ON v.performed_by=u.id WHERE v.movement_type='issued' ORDER BY v.created_at DESC LIMIT 1000",
      users:"SELECT id,name,email,role,enabled,created_at FROM users ORDER BY created_at DESC"
     };
     if(path==="users"&&!roles(ctx,"admin"))return fail("Forbidden",403);
